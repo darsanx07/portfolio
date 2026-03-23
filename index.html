@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darsan Ullery | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #08163A;
+            --electric: #1A3FFF;
+            --cyan: #00CFFF;
+            --white: #F0F4FF;
+            --muted: #8899BB;
+            --card-bg: #0D1E4A;
+            --border: rgba(0, 207, 255, 0.18);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--navy);
+            color: var(--white);
+            font-family: 'Syne', sans-serif;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+            overflow-x: hidden;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            text-align: center;
+            padding: 90px 0 60px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(0,207,255,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .tag {
+            display: inline-block;
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--cyan);
+            border: 1px solid var(--border);
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 22px;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        h1 {
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, var(--white) 40%, var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeUp 0.6s 0.1s ease both;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-top: 18px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+            animation: fadeUp 0.6s 0.2s ease both;
+        }
+
+        /* ── SECTION TITLES ── */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .section-header h2 {
+            font-size: 0.75rem;
+            font-family: 'Space Mono', monospace;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--cyan);
+        }
+
+        .section-header::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* ── SKILLS ── */
+        .skills-section {
+            margin: 60px 0;
+            animation: fadeUp 0.6s 0.3s ease both;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: border-color 0.25s, transform 0.25s;
+            cursor: default;
+        }
+
+        .skill-card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-3px);
+        }
+
+        .skill-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--cyan);
+            flex-shrink: 0;
+            box-shadow: 0 0 8px var(--cyan);
+        }
+
+        .skill-card span {
+            font-size: 0.9rem;
+            color: var(--white);
+        }
+
+        /* ── CERTIFICATES ── */
+        .certs-section {
+            margin: 60px 0;
+            animation: fadeUp 0.6s 0.4s ease both;
+        }
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .cert-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--cyan);
+            box-shadow: 0 12px 32px rgba(0, 207, 255, 0.12);
+        }
+
+        .cert-card img,
+        .cert-card embed {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cert-label {
+            padding: 12px 16px;
+            font-size: 0.8rem;
+            font-family: 'Space Mono', monospace;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+
+        /* ── ANIMATION ── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--navy); }
+        ::-webkit-scrollbar-thumb { background: var(--electric); border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="tag">Portfolio</div>
+        <h1 id="name">Darsan Ullery</h1>
+        <p id="about" class="subtitle">
+            BCA Cyber Security Student — a curious learner of programming and ethical hacking.
+        </p>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills-section">
+        <div class="section-header">
+            <h2>Skills</h2>
+        </div>
+        <ul id="skillset" class="skills-grid" style="list-style:none;">
+            <li class="skill-card"><span class="skill-dot"></span><span>Python</span></li>
+            <li class="skill-card"><span class="skill-dot"></span><span>Cybersecurity Fundamentals</span></li>
+            <li class="skill-card"><span class="skill-dot"></span><span>Basic Web Development</span></li>
+            <li class="skill-card"><span class="skill-dot"></span><span>C Programming</span></li>
+            <li class="skill-card"><span class="skill-dot"></span><span>Basics of RDBMS</span></li>
+            <li class="skill-card"><span class="skill-dot"></span><span>Cyber Hygiene by CISCO</span></li>
+        </ul>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section class="certs-section">
+        <div class="section-header">
+            <h2>Certificates</h2>
+        </div>
+        <div id="certificate" class="certs-grid">
+            <div class="cert-card">
+                <img src="images/certificate.png" alt="Cybersecurity Certificate">
+                <div class="cert-label">Cybersecurity Certificate</div>
+            </div>
+            <div class="cert-card">
+                <img src="images/certificate2.png" alt="Cyber">
+                <div class="cert-label">Cyber Certificate</div>
+            </div>
+            <div class="cert-card">
+                <img src="images/frontendcertif.png" alt="FrontEnd Web Development">
+                <div class="cert-label">FrontEnd Web Development</div>
+            </div>
+            <div class="cert-card">
+                <img src="images/htmlcerti.png" alt="HTML">
+                <div class="cert-label">HTML</div>
+            </div>
+            <div class="cert-card">
+                <img src="images/javascriptcerti.png" alt="JavaScript">
+                <div class="cert-label">JavaScript</div>
+            </div>
+            <div class="cert-card">
+                <img src="images/css3certi.png" alt="CSS3">
+                <div class="cert-label">CSS3</div>
+            </div>
+            <div class="cert-card">
+                <img src="images/jsnodecerti.png" alt="JS Node">
+                <div class="cert-label">Node.js</div>
+            </div>
+            <div class="cert-card">
+                <img src="images/githubcerti.png" alt="Git and Github">
+                <div class="cert-label">Git & GitHub</div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
