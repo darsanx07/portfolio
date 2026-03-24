@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Darsan Ullery | Portfolio</title>
+    <title>Darsan Ullllery | Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
@@ -190,6 +190,147 @@
             border-top: 1px solid var(--border);
         }
 
+        /* ── CONTACT ── */
+        .contact-section {
+            margin: 60px 0;
+            animation: fadeUp 0.6s 0.5s ease both;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .contact-info p {
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .contact-detail {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-detail span {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--cyan);
+        }
+
+        .contact-detail a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .contact-detail a:hover { color: var(--cyan); }
+
+        /* ── FORM ── */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: var(--white);
+            font-family: 'Syne', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.25s;
+            resize: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--cyan);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--muted);
+            opacity: 0.5;
+        }
+
+        .submit-btn {
+            align-self: flex-start;
+            background: transparent;
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            font-family: 'Space Mono', monospace;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 12px 28px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        .submit-btn:hover {
+            background: var(--cyan);
+            color: var(--navy);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ── FORM STATUS MESSAGE ── */
+        .form-status {
+            font-size: 0.85rem;
+            padding: 10px 14px;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .form-status.success {
+            display: block;
+            background: rgba(0, 207, 255, 0.08);
+            border: 1px solid rgba(0, 207, 255, 0.3);
+            color: var(--cyan);
+        }
+
+        .form-status.error {
+            display: block;
+            background: rgba(255, 80, 80, 0.08);
+            border: 1px solid rgba(255, 80, 80, 0.3);
+            color: #ff6b6b;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 640px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* ── ANIMATION ── */
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(22px); }
@@ -268,6 +409,94 @@
             </div>
         </div>
     </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section">
+        <div class="section-header">
+            <h2>Contact</h2>
+        </div>
+        <div class="contact-wrapper">
+
+            <div class="contact-info">
+                <p>Have a question or want to connect? Fill out the form and I'll get back to you.</p>
+                <div class="contact-detail">
+                    <span>Email</span>
+                    <a href="mailto:your@email.com">your@email.com</a>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="nameInput" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="emailInput" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="messageInput" rows="5" placeholder="Write your message here..."></textarea>
+                </div>
+                <div class="form-status" id="formStatus"></div>
+                <button class="submit-btn" id="submitBtn" onclick="sendMessage()">Send message</button>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        async function sendMessage() {
+            const name    = document.getElementById('nameInput').value.trim();
+            const email   = document.getElementById('emailInput').value.trim();
+            const message = document.getElementById('messageInput').value.trim();
+            const status  = document.getElementById('formStatus');
+            const btn     = document.getElementById('submitBtn');
+
+            // Simple frontend validation
+            if (!name || !email || !message) {
+                status.textContent = 'Please fill in all fields.';
+                status.className = 'form-status error';
+                return;
+            }
+
+            // Disable button while sending
+            btn.disabled = true;
+            btn.textContent = 'Sending...';
+            status.className = 'form-status';
+
+            try {
+                // Send form data to our Node.js backend
+                // In production this URL will be your Render backend URL
+                const response = await fetch('/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, message })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    status.textContent = data.message;
+                    status.className = 'form-status success';
+                    // Clear the form on success
+                    document.getElementById('nameInput').value = '';
+                    document.getElementById('emailInput').value = '';
+                    document.getElementById('messageInput').value = '';
+                } else {
+                    status.textContent = data.error || 'Something went wrong.';
+                    status.className = 'form-status error';
+                }
+
+            } catch (err) {
+                status.textContent = 'Could not connect to server. Please try again.';
+                status.className = 'form-status error';
+            }
+
+            btn.disabled = false;
+            btn.textContent = 'Send message';
+        }
+    </script>
 
 </body>
 </html>
