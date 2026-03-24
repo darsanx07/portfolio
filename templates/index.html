@@ -348,7 +348,7 @@
     <!-- HERO -->
     <section class="hero">
         <div class="tag">Portfolio</div>
-        <h1 id="name">Darsan Ullllery</h1>
+        <h1 id="name">Darsan Ullery</h1>
         <p id="about" class="subtitle">
             BCA Cyber Security Student — a curious learner of programming and ethical hacking.
         </p>
@@ -446,57 +446,71 @@
     </section>
 
     <script>
-        async function sendMessage() {
-            const name    = document.getElementById('nameInput').value.trim();
-            const email   = document.getElementById('emailInput').value.trim();
-            const message = document.getElementById('messageInput').value.trim();
-            const status  = document.getElementById('formStatus');
-            const btn     = document.getElementById('submitBtn');
+        
+	
+const btn = document.getElementById('submitBtn');
 
-            // Simple frontend validation
-            if (!name || !email || !message) {
-                status.textContent = 'Please fill in all fields.';
-                status.className = 'form-status error';
-                return;
-            }
+btn.addEventListener('click', sendMessage);
 
-            // Disable button while sending
-            btn.disabled = true;
-            btn.textContent = 'Sending...';
-            status.className = 'form-status';
+async function sendMessage() {
+    const name    = document.getElementById('nameInput').value.trim();
+    const email   = document.getElementById('emailInput').value.trim();
+    const message = document.getElementById('messageInput').value.trim();
+    const status  = document.getElementById('formStatus');
 
-            try {
-                // Send form data to our Node.js backend
-                // In production this URL will be your Render backend URL
-                const response = await fetch('/contact', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name, email, message })
-                });
+    if (!name || !email || !message) {
+        status.textContent = 'Please fill in all fields.';
+        status.className = 'form-status error';
+        return;
+    }
 
-                const data = await response.json();
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    status.className = 'form-status';
 
-                if (response.ok) {
-                    status.textContent = data.message;
-                    status.className = 'form-status success';
-                    // Clear the form on success
-                    document.getElementById('nameInput').value = '';
-                    document.getElementById('emailInput').value = '';
-                    document.getElementById('messageInput').value = '';
-                } else {
-                    status.textContent = data.error || 'Something went wrong.';
-                    status.className = 'form-status error';
-                }
+    try {
+        // ✅ FormData (matches your Flask backend)
+        const formData = new FormData();
+        formData.append("name", name);
+        formData.append("email", email);
+        formData.append("message", message);
 
-            } catch (err) {
-                status.textContent = 'Could not connect to server. Please try again.';
-                status.className = 'form-status error';
-            }
+        const response = await fetch('/contact', {
+            method: 'POST',
+            body: formData
+        });
 
-            btn.disabled = false;
-            btn.textContent = 'Send message';
+        const data = await response.json();
+
+        if (response.ok) {
+            status.textContent = data.message;
+            status.className = 'form-status success';
+
+            document.getElementById('nameInput').value = '';
+            document.getElementById('emailInput').value = '';
+            document.getElementById('messageInput').value = '';
+        } else {
+            status.textContent = data.error || 'Something went wrong.';
+            status.className = 'form-status error';
         }
-    </script>
+
+    } catch (err) {
+        status.textContent = 'Could not connect to server. Please try again.';
+        status.className = 'form-status error';
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Send message';
+}
+</script>
+
+
+
+
+
+
+
+
 
 </body>
 </html>
